@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valentine Fun</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet" />
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Chewy', cursive;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 1s ease;
+}
+
+/* START SCREEN */
+body.start-screen {
+  background: linear-gradient(135deg, #000000 0%, #ff3d6b 100%);
+}
+
+/* QUESTION SCREEN – DARKER PINK */
+body.question-screen {
+  background: linear-gradient(135deg, #ff5c8a 0%, #ff2f68 100%);
+}
+
+/* FINAL SCREEN */
+body.clicked {
+  background: linear-gradient(135deg, #ffffff 0%, #ffb6c1 100%);
+}
+
+/* CLICK TO START */
+#clickStartBox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #000000 0%, #ff3d6b 100%);
+}
+
+#clickStartBox .text-box {
+  background: #fff;
+  border-radius: 24px;
+  padding: 60px 50px;
+  font-size: 2.4rem;
+  color: #ff4d6d;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* QUESTION BOX – BLACK CARD */
+.text-box {
+  background: #000000;
+  border: 4px solid #000000;
+  border-radius: 32px;
+  padding: 55px 45px 65px;
+  width: 90vw;
+  max-width: 480px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+  font-size: 3.1rem;
+  color: #ffd6dc; /* SAME AS YES BUTTON */
+  margin-bottom: 45px;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+}
+
+.buttons {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+}
+
+button {
+  font-family: inherit;
+  font-size: 2rem;
+  padding: 20px 60px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ffd6dc;
+  color: #ff4d6d;
+}
+
+#no {
+  background: #ff4d6d;
+  color: white;
+}
+
+/* FLOATING EMOJIS */
+.floating-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-emoji {
+  position: absolute;
+  font-size: 2.2rem;
+  animation: dramaFloat linear infinite;
+}
+
+@keyframes dramaFloat {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* CONFETTI */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.confetti {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+
+.confetti svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* FINAL ALAAVIUU TEXT */
+#message {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  text-align: center;
+  z-index: 20;
+}
+
+/* ONE LINE */
+#message h2 {
+  font-size: 3.6rem;
+  color: #ff4d6d;
+  margin-bottom: 30px;
+  letter-spacing: 0.12em;
+}
+
+/* THREE LINES */
+#message p {
+  font-size: 2.4rem;
+  line-height: 3.2rem;
+  color: #000;
+  font-weight: 700;
+}
+
+/* ZOOM IN */
+@keyframes zoomIn {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+</style>
+</head>
+
+<body class="start-screen">
+
+<!-- CLICK TO START -->
+<div id="clickStartBox">
+  <div class="text-box">CLICK TO START 💖</div>
+</div>
+
+<div class="floating-container" id="floatingContainer"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- QUESTION -->
+<div class="text-box" id="textBox" style="display:none;">
+  <h1>
+    WILL YOU BE AMMU'S<br>
+    FOREVER VALENTINE<br>
+    CHAKKAREY ?
+  </h1>
+  <div class="buttons">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="message">
+  <h2>YAAAYYY, ALAAAVIUUU !! ❤️</h2>
+  <p>
+    Thanks for being the best boyfriend.<br>
+    Thanks for choosing me always.<br>
+    Let's communicate better, grow & glow more.
+  </p>
+</div>
+
+<script>
+const clickStartBox = document.getElementById('clickStartBox');
+const textBox = document.getElementById('textBox');
+const yesBtn = document.getElementById('yes');
+const noBtn = document.getElementById('no');
+const message = document.getElementById('message');
+const body = document.body;
+const floatingContainer = document.getElementById('floatingContainer');
+const confettiContainer = document.getElementById('confettiContainer');
+
+/* START */
+clickStartBox.onclick = () => {
+  clickStartBox.style.display = 'none';
+  textBox.style.display = 'block';
+  body.classList.remove('start-screen');
+  body.classList.add('question-screen');
+};
+
+/* FLOATING EMOJIS */
+const emojis = ['❤️','🌹','🌻','🌙'];
+for(let i=0;i<12;i++){
+  const e = document.createElement('span');
+  e.className = 'floating-emoji';
+  e.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random()*90 + 'vw';
+  e.style.animationDuration = (5 + Math.random()*5) + 's';
+  floatingContainer.appendChild(e);
+}
+
+/* CONFETTI */
+const heartSVG = `<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+function confetti() {
+  const c = document.createElement('div');
+  c.className = 'confetti';
+  const colors = ['#ff4d6d','#ff69b4','#ffd700'];
+  c.style.color = colors[Math.floor(Math.random()*colors.length)];
+  c.style.left = Math.random()*100 + 'vw';
+  c.style.top = '-20px';
+  c.innerHTML = heartSVG;
+  confettiContainer.appendChild(c);
+  c.animate([{transform:'translateY(0)'},{transform:'translateY(110vh)'}],{duration:5000});
+  setTimeout(()=>c.remove(),5000);
+}
+
+/* BUTTONS */
+noBtn.onclick = () => {
+  yesBtn.style.transform = 'scale(1.4)';
+  setTimeout(()=>yesBtn.style.transform='scale(1)',500);
+};
+
+yesBtn.onclick = () => {
+  textBox.style.display = 'none';
+  floatingContainer.style.display = 'none';
+  message.style.display = 'block';
+  message.style.animation = 'zoomIn 1s forwards';
+  body.classList.remove('question-screen');
+  body.classList.add('clicked');
+  setInterval(confetti,150);
+};
+</script>
+
+</body>
+</html>
